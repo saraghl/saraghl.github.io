@@ -36,7 +36,7 @@
         }
 
         .wrapper {
-            max-width: 1020px;
+            max-width: 1060px;
             margin: 0 auto;
         }
 
@@ -47,10 +47,12 @@
             padding-bottom: 1.5rem;
             border-bottom: 1px solid var(--border);
             margin-bottom: 2.5rem;
+            flex-wrap: wrap;
+            gap: 1rem;
         }
 
         .nav-brand { font-weight: 700; font-size: 1.1rem; color: var(--accent); text-decoration: none; }
-        .nav-links a { color: var(--muted); text-decoration: none; margin-left: 1.5rem; font-size: 0.95rem; }
+        .nav-links a { color: var(--muted); text-decoration: none; margin-left: 1.35rem; font-size: 0.94rem; }
         .nav-links a:hover { color: var(--text); }
 
         /* Two-Column Academic Layout */
@@ -136,10 +138,27 @@
             padding-left: 0.75rem;
         }
 
+        .pub-subheading {
+            font-size: 1rem;
+            font-weight: 600;
+            color: var(--accent);
+            margin-top: 1.35rem;
+            margin-bottom: 0.5rem;
+            letter-spacing: 0.02em;
+        }
+
         .about-text {
             color: var(--muted);
             font-size: 1rem;
             margin-bottom: 1rem;
+        }
+
+        .about-text a, .inline-link {
+            color: var(--accent);
+            text-decoration: none;
+        }
+        .about-text a:hover, .inline-link:hover {
+            text-decoration: underline;
         }
 
         .card {
@@ -150,7 +169,7 @@
             margin-bottom: 1rem;
         }
 
-        .card h3 { font-size: 1.08rem; margin-bottom: 0.25rem; color: #f8fafc; }
+        .card h3 { font-size: 1.06rem; margin-bottom: 0.25rem; color: #f8fafc; }
         .card p { color: var(--muted); font-size: 0.94rem; }
 
         .meta-tag {
@@ -170,7 +189,7 @@
         .card-list {
             margin-left: 1.2rem;
             color: var(--muted);
-            font-size: 0.94rem;
+            font-size: 0.93rem;
         }
 
         .card-list li {
@@ -182,7 +201,7 @@
         }
 
         .pub-item {
-            padding: 1rem 0;
+            padding: 0.9rem 0;
             border-bottom: 1px solid var(--border);
         }
         .pub-item:last-child {
@@ -194,10 +213,27 @@
         .pub-links a {
             color: var(--accent);
             font-size: 0.85rem;
-            margin-right: 0.75rem;
+            margin-right: 0.85rem;
             text-decoration: none;
         }
         .pub-links a:hover { text-decoration: underline; }
+
+        .compact-list {
+            list-style: none;
+            padding: 0;
+        }
+        .compact-list li {
+            padding: 0.75rem 0;
+            border-bottom: 1px solid var(--border);
+            color: var(--muted);
+            font-size: 0.94rem;
+        }
+        .compact-list li:last-child {
+            border-bottom: none;
+        }
+        .compact-list strong {
+            color: #f8fafc;
+        }
 
         footer {
             text-align: center;
@@ -212,7 +248,7 @@
         @media (max-width: 768px) {
             .page-grid { grid-template-columns: 1fr; gap: 2rem; }
             .sidebar { position: static; }
-            .nav-links a { margin-left: 0.9rem; font-size: 0.9rem; }
+            .nav-links a { margin-left: 0; margin-right: 1rem; font-size: 0.9rem; }
         }
     </style>
 </head>
@@ -224,7 +260,9 @@
                 <a href="#about">About</a>
                 <a href="#research">Research</a>
                 <a href="#publications">Publications</a>
+                <a href="#conferences">Talks &amp; Posters</a>
                 <a href="#teaching">Teaching</a>
+                <a href="#projects">Projects</a>
                 <a href="#cv">CV</a>
             </div>
         </nav>
@@ -235,7 +273,7 @@
                 <img src="assets/profile.jpg" alt="Sara Gholamhoseinian" class="avatar">
 
                 <h1>Sara Gholamhoseinian</h1>
-                <div class="subtitle">Gravitational-Wave &amp; Theoretical Physics</div>
+                <div class="subtitle">Ph.D. Student in Physics</div>
                 <div class="affiliation">
                     Weinberg Institute for Theoretical Physics<br>
                     Department of Physics<br>
@@ -249,83 +287,152 @@
                     <a href="https://github.com/saraghl" target="_blank" rel="noopener noreferrer" title="GitHub" aria-label="GitHub">
                         <i class="fa-brands fa-github"></i>
                     </a>
-                    <a href="https://www.linkedin.com/in/saraghl" target="_blank" rel="noopener noreferrer" title="LinkedIn" aria-label="LinkedIn">
+                    <a href="https://www.linkedin.com/in/saraghl/" target="_blank" rel="noopener noreferrer" title="LinkedIn" aria-label="LinkedIn">
                         <i class="fa-brands fa-linkedin-in"></i>
                     </a>
                     <a href="https://scholar.google.com/citations?user=hUaRjjQAAAAJ&hl=en" target="_blank" rel="noopener noreferrer" title="Google Scholar" aria-label="Google Scholar">
                         <i class="ai ai-google-scholar"></i>
                     </a>
-                    <a href="https://orcid.org/" target="_blank" rel="noopener noreferrer" title="ORCID" aria-label="ORCID">
-                        <i class="ai ai-orcid"></i>
-                    </a>
                 </div>
             </aside>
 
-            <!-- RIGHT COLUMN: Bio, Research, Publications, Teaching, CV -->
+            <!-- RIGHT COLUMN: Bio, Research, Publications, Talks, Teaching, Projects, CV -->
             <main class="main-content">
                 <section id="about">
                     <h2>About Me</h2>
                     <p class="about-text">
-                        I am a researcher in the Department of Physics and the Weinberg Institute for Theoretical Physics at The University of Texas at Austin, focusing on gravitational-wave astrophysics, compact binary coalescences, and parameter estimation ($h(t) = F_+ h_+ + F_\times h_\times$).
+                        I am a Physics Ph.D. student in the Department of Physics and the Weinberg Institute for Theoretical Physics at The University of Texas at Austin, advised by <a href="https://jaywadekar.github.io/" target="_blank" rel="noopener noreferrer">Dr. Digvijay Wadekar</a>. My research sits at the intersection of gravitational-wave astrophysics, astrometric black hole populations, and machine learning.
                     </p>
                     <p class="about-text">
-                        My work explores how gravitational-wave observations, normalizing flows, and theoretical modeling reveal the astrophysics of compact objects and strong-field gravity.
+                        Previously, I earned my M.Sc. in Physics from the University of Massachusetts Dartmouth (advised by <a href="https://inspirehep.net/literature?sort=mostrecent&size=25&page=1&q=a%20S.Caudill.1" target="_blank" rel="noopener noreferrer">Dr. Sarah Caudill</a>), where I developed normalizing-flow methods to model spin-dependent selection effects in gravitational-wave searches, and my B.Sc. in Physics from Shahid Beheshti University.
                     </p>
                 </section>
 
                 <section id="research">
-                    <h2>Research Interests</h2>
+                    <h2>Research Experience</h2>
+
                     <div class="card">
-                        <h3>Compact Binary Parameter Estimation &amp; Detectability</h3>
-                        <p>Modeling spin-dependent detectability, selection effects, and Bayesian inference in gravitational-wave astronomy using normalizing flows and waveform models.</p>
+                        <div class="meta-tag">Aug 2026 – Present · UT Austin</div>
+                        <h3>Forecasting Black Hole Populations with <em>Gaia</em> Astrometric Binaries</h3>
+                        <div class="card-sub">Advisor: <a href="https://jaywadekar.github.io/" target="_blank" rel="noopener noreferrer" class="inline-link">Dr. Digvijay Wadekar</a></div>
+                        <ul class="card-list">
+                            <li>Built a forecasting pipeline for black holes detectable by <em>Gaia</em> DR4/DR5 astrometry, placing COSMIC population-synthesis black holes around ~500,000 real <em>Gaia</em> DR3 stars and applying realistic detection limits and measurement errors.</li>
+                            <li>Developed a hierarchical Bayesian framework that corrects for <em>Gaia</em> selection effects, showing that DR5 (~45 black holes) can measure the metallicity dependence of the maximum black hole mass to $\pm 7\,M_\odot$ per dex.</li>
+                            <li>Showed that <em>Gaia</em> can distinguish stellar-wind prescriptions, while supernova remnant-mass and pair-instability models remain out of reach.</li>
+                        </ul>
                     </div>
+
                     <div class="card">
-                        <h3>Dark Matter Spikes, Modified Gravity &amp; Cosmology</h3>
-                        <p>Investigating compact binary merger rates in dark matter spikes under modified gravity, as well as 21-cm cosmology from the Epoch of Reionization.</p>
+                        <div class="meta-tag">Dec 2024 – Jun 2026 · UMass Dartmouth</div>
+                        <h3>Machine Learning for Gravitational-Wave Selection Effects</h3>
+                        <div class="card-sub">Advisor: <a href="https://inspirehep.net/literature?sort=mostrecent&size=25&page=1&q=a%20S.Caudill.1" target="_blank" rel="noopener noreferrer" class="inline-link">Dr. Sarah Caudill</a></div>
+                        <ul class="card-list">
+                            <li>Developed a normalizing flow predicting the full signal-to-noise ratio distribution of binary black holes given their parameters, trained on ~700,000 simulated signals from the GstLAL search pipeline ($R^2 = 0.98$ on validation tests).</li>
+                            <li>Outperformed semi-analytic selection functions by learning from full inspiral-merger-ringdown waveforms, capturing how black hole spins change signal strength.</li>
+                            <li>Provided a fast alternative to computationally expensive injection campaigns, training in ~3 hours and evaluating new systems almost instantly.</li>
+                        </ul>
+                    </div>
+
+                    <div class="card">
+                        <div class="meta-tag">Sep 2023 – Aug 2024 · Shahid Beheshti University</div>
+                        <h3>Modified Gravity and Compact Binary Merger Rates</h3>
+                        <div class="card-sub">Advisor: <a href="https://scholar.google.com/citations?hl=en&user=bSwfd5oAAAAJ&view_op=list_works&sortby=pubdate" target="_blank" rel="noopener noreferrer" class="inline-link">Dr. Marzieh Farhang</a></div>
+                        <ul class="card-list">
+                            <li>Modeled compact binary formation through dynamical encounters in dark matter spikes around supermassive black holes to test modified gravity against general relativity.</li>
+                            <li>Calculated merger rate predictions for Hu–Sawicki $f(R)$ and nDGP gravity models, finding significantly higher rates for primordial black hole and black hole–neutron star binaries at lower masses, and constrained dark matter spike parameters using LIGO–Virgo–KAGRA observations.</li>
+                        </ul>
+                    </div>
+
+                    <div class="card">
+                        <div class="meta-tag">Sep 2023 – Aug 2024 · Shahid Beheshti University</div>
+                        <h3>21-cm Cosmology with Epoch of Reionization Simulations</h3>
+                        <div class="card-sub">Advisor: <a href="https://scholar.google.com/citations?hl=en&user=tU5F8SsAAAAJ&view_op=list_works&sortby=pubdate" target="_blank" rel="noopener noreferrer" class="inline-link">Dr. Javad Taghizadeh Firouzjaee</a></div>
+                        <ul class="card-list">
+                            <li>Characterized sensitivity and thermal noise properties of HERA, LOFAR, GMRT, and MWA across 45 simulated reionization scenarios and compared simulated 21-cm power spectra against observational upper limits.</li>
+                        </ul>
                     </div>
                 </section>
 
                 <section id="publications">
-                    <h2>Publications &amp; Preprints</h2>
+                    <h2>Publications &amp; Manuscripts</h2>
+
+                    <div class="pub-subheading">Peer-Reviewed</div>
+                    <div class="pub-item">
+                        <div class="pub-title">Compact Binary Merger Rate with Modified Gravity in Dark Matter Spikes</div>
+                        <div class="pub-authors">Saeed Fakhry, <strong>Sara Gholamhoseinian</strong>, Marzieh Farhang</div>
+                        <div class="pub-venue"><em>The Astrophysical Journal</em>, 976, 248 (2024)</div>
+                        <div class="pub-links">
+                            <a href="https://doi.org/10.3847/1538-4357/ad8917" target="_blank" rel="noopener noreferrer">[DOI: 10.3847/1538-4357/ad8917]</a>
+                            <a href="https://iopscience.iop.org/article/10.3847/1538-4357/ad8917/meta" target="_blank" rel="noopener noreferrer">[IOPscience]</a>
+                        </div>
+                    </div>
+
+                    <div class="pub-subheading">Preprints</div>
+                    <div class="pub-item">
+                        <div class="pub-title">Probing the Metallicity Dependence of the Maximum Black Hole Mass with <em>Gaia</em> Astrometric Binaries</div>
+                        <div class="pub-authors"><strong>Sara Gholamhoseinian</strong>, Digvijay Wadekar</div>
+                        <div class="pub-venue"><em>arXiv preprint</em> (2026) — <em>Forthcoming</em></div>
+                    </div>
 
                     <div class="pub-item">
                         <div class="pub-title">Detectability of 21-cm Power Spectra from the Epoch of Reionization using Modern Radio Telescopes</div>
-                        <div class="pub-authors">A. B. Koochaksaraei, L. Mobahat, <strong>S. Gholamhosseinian</strong>, J. T. Firouzjaee</div>
-                        <div class="pub-venue"><em>arXiv preprint</em> arXiv:2610.16194 (2026)</div>
+                        <div class="pub-authors">Ali Bagheri Koochaksaraei, Lily Mobahat, <strong>Sara Gholamhoseinian</strong>, Javad T. Firouzjaee</div>
+                        <div class="pub-venue"><em>arXiv preprint</em> arXiv:2610.16194 [astro-ph.CO] (2026)</div>
                         <div class="pub-links">
                             <a href="https://arxiv.org/abs/2610.16194" target="_blank" rel="noopener noreferrer">[arXiv:2610.16194]</a>
                         </div>
                     </div>
 
+                    <div class="pub-subheading">In Preparation &amp; Thesis</div>
                     <div class="pub-item">
-                        <div class="pub-title">Modeling spin-dependent detectability in gravitational-wave astronomy with a calibrated normalizing flow</div>
-                        <div class="pub-authors"><strong>S. Gholamhoseinian</strong></div>
-                        <div class="pub-venue"><em>Master's Thesis in Physics</em>, University of Massachusetts Dartmouth (2026)</div>
+                        <div class="pub-title">Modeling Spin-Dependent Detectability in Gravitational-Wave Astronomy with a Calibrated Normalizing Flow</div>
+                        <div class="pub-authors"><strong>Sara Gholamhoseinian</strong>, Amit Reza, Sarah Caudill</div>
+                        <div class="pub-venue"><em>Manuscript in preparation</em></div>
+                    </div>
+
+                    <div class="pub-item">
+                        <div class="pub-title">Machine Learning Methods for Modeling Selection Effects in Rare Binary Systems</div>
+                        <div class="pub-authors"><strong>Sara Gholamhoseinian</strong></div>
+                        <div class="pub-venue"><em>M.Sc. Thesis in Physics</em>, University of Massachusetts Dartmouth (2026)</div>
                         <div class="pub-links">
                             <a href="https://repository.lib.umassd.edu/esploro/outputs/graduate/Modeling-spin-dependent-detectability-in-gravitational-wave-astronomy/9914552288601301" target="_blank" rel="noopener noreferrer">[UMass Dartmouth Repository]</a>
                         </div>
                     </div>
+                </section>
 
-                    <div class="pub-item">
-                        <div class="pub-title">Compact binary merger rate with modified gravity in dark matter spikes</div>
-                        <div class="pub-authors">S. Fakhry, <strong>S. Gholamhoseinian</strong>, M. Farhang</div>
-                        <div class="pub-venue"><em>The Astrophysical Journal</em> 976 (2), 248 (2024)</div>
-                        <div class="pub-links">
-                            <a href="https://iopscience.iop.org/article/10.3847/1538-4357/ad8917/meta" target="_blank" rel="noopener noreferrer">[ApJ / IOPscience]</a>
-                        </div>
-                    </div>
+                <section id="conferences">
+                    <h2>Conferences &amp; Talks</h2>
+                    <ul class="compact-list">
+                        <li>
+                            <strong>Calibrated Selection Functions for Binary Black Holes via Normalizing Flows</strong> — Poster presented at <a href="https://astroai.cfa.harvard.edu/workshop2026/abstracts/posters/gholamhoseinian.html" target="_blank" rel="noopener noreferrer" class="inline-link">AstroAI Workshop 2026</a>, Center for Astrophysics | Harvard &amp; Smithsonian, Cambridge, MA (Jun 2026).
+                        </li>
+                        <li>
+                            <strong>Selection Effects in Gravitational-Wave Population Studies Using Machine-Learning</strong> (with Sarah Caudill) — Poster presented at <a href="https://sites.gatech.edu/gwpaw2025/" target="_blank" rel="noopener noreferrer" class="inline-link">Gravitational Wave Physics and Astronomy Workshop (GWPAW)</a>, Atlanta, GA (Dec 2025).
+                        </li>
+                        <li>
+                            <strong>Can Gravitational-Wave Observations Distinguish Modified Gravity from General Relativity?</strong> — Invited talk at <a href="https://pdatlab.com/" target="_blank" rel="noopener noreferrer" class="inline-link">Physics Data and Astronomical Technology Lab</a> weekly webinar, K. N. Toosi University of Technology, Tehran, Iran (Aug 2024).
+                        </li>
+                    </ul>
                 </section>
 
                 <section id="teaching">
                     <h2>Teaching Experience</h2>
 
                     <div class="card">
-                        <div class="meta-tag">Spring 2025 – Present</div>
+                        <div class="meta-tag">Fall 2026 – Present</div>
+                        <h3>Teaching Assistant: Introductory Mechanics Laboratory (PHY 105M)</h3>
+                        <div class="card-sub">Department of Physics, The University of Texas at Austin</div>
+                        <ul class="card-list">
+                            <li>Lead two weekly 3-hour laboratory sections of 22 students each, opening with a short lecture and guiding students through experiments; grade lab reports and assignments.</li>
+                        </ul>
+                    </div>
+
+                    <div class="card">
+                        <div class="meta-tag">Spring 2025 – Spring 2026</div>
                         <h3>Head Teaching Assistant: Classical Physics II Laboratory</h3>
                         <div class="card-sub">Department of Physics, University of Massachusetts Dartmouth</div>
                         <ul class="card-list">
-                            <li>Organized training sessions for 5 teaching assistants on laboratory procedures and instructional methods.</li>
-                            <li>Managed course administration, including grade compilation and lab material review.</li>
+                            <li>Organized training sessions for 5 teaching assistants on laboratory procedures, and managed course administration including grade compilation and lab material review.</li>
                         </ul>
                     </div>
 
@@ -334,8 +441,7 @@
                         <h3>Course Instructor: Classical Physics I</h3>
                         <div class="card-sub">Department of Physics, University of Massachusetts Dartmouth</div>
                         <ul class="card-list">
-                            <li>Independently designed and taught complete introductory physics course for 18 students, creating all lecture materials, assessments, and problem sets.</li>
-                            <li>Provided weekly office hours for student support and maintained course grading and records.</li>
+                            <li>Independently designed and taught an introductory physics course for 18 students, creating all lecture materials, assessments, and problem sets.</li>
                         </ul>
                     </div>
 
@@ -344,8 +450,7 @@
                         <h3>Teaching Assistant: Classical Physics II Laboratory and Recitation</h3>
                         <div class="card-sub">Department of Physics, University of Massachusetts Dartmouth</div>
                         <ul class="card-list">
-                            <li>Led laboratory sessions for 25+ students, preparing experimental setups, guiding procedures, and resolving technical issues.</li>
-                            <li>Created weekly recitation worksheets featuring key formula summaries and homework-based practice problems, then solved and explained solutions to 15+ students in class.</li>
+                            <li>Led laboratory sessions for 25+ students and created weekly recitation worksheets with homework-based practice problems, providing in-class solutions.</li>
                         </ul>
                     </div>
 
@@ -359,10 +464,39 @@
                     </div>
                 </section>
 
+                <section id="projects">
+                    <h2>Selected Projects</h2>
+                    <ul class="compact-list">
+                        <li>
+                            <strong>A Numerical Optimization Study of the Variational Quantum Eigensolver</strong> — Numerical Optimization Course, UMass Dartmouth · <a href="https://github.com/saraghl/Numerical-optimization/tree/main/Final_project" target="_blank" rel="noopener noreferrer" class="inline-link">[GitHub]</a>
+                        </li>
+                        <li>
+                            <strong>Sub-Neptune Exoplanet Evolution: MESA Simulations and Observational Comparison</strong> — Stellar Astrophysics Course, UMass Dartmouth
+                        </li>
+                        <li>
+                            <strong>Stellar Evolution from Main Sequence to Giant Phase: Testing Homology Relations</strong> — Stellar Astrophysics Course, UMass Dartmouth
+                        </li>
+                        <li>
+                            <strong>Machine Learning Classification of Stellar Populations from HR Diagrams</strong> — Data Analysis Course, Shahid Beheshti University · <a href="https://github.com/saraghl/Stellar-classification-project" target="_blank" rel="noopener noreferrer" class="inline-link">[GitHub]</a>
+                        </li>
+                        <li>
+                            <strong>Bayesian MCMC Analysis of Supernova Distance Moduli</strong> — Cosmology Course, Shahid Beheshti University · <a href="https://github.com/saraghl/SBU-cosmology/tree/main/computational%20HW2" target="_blank" rel="noopener noreferrer" class="inline-link">[GitHub]</a>
+                        </li>
+                        <li>
+                            <strong>Hubble Constant Estimation with Outlier-Robust Statistical Methods</strong> — Cosmology Course, Shahid Beheshti University · <a href="https://github.com/saraghl/SBU-cosmology/tree/main/computational%20HW2" target="_blank" rel="noopener noreferrer" class="inline-link">[GitHub]</a>
+                        </li>
+                    </ul>
+                </section>
+
                 <section id="cv">
-                    <h2>Curriculum Vitae</h2>
+                    <h2>Curriculum Vitae &amp; Honors</h2>
+                    <ul class="compact-list" style="margin-bottom: 1rem;">
+                        <li><strong>Outstanding Graduate Teaching Assistant Award</strong> (Spring 2025) — College of Engineering, University of Massachusetts Dartmouth</li>
+                        <li><strong>Full Graduate Funding for M.Sc. in Physics</strong> (Fall 2024 – Summer 2026) — Physics Department, University of Massachusetts Dartmouth</li>
+                        <li><strong>Academic Excellence Award</strong> (Spring 2023) — Physics Department, Shahid Beheshti University</li>
+                    </ul>
                     <p style="color: var(--muted); font-size: 0.95rem;">
-                        <a href="assets/cv.pdf" target="_blank" style="color: var(--accent);">Download Full CV (PDF) →</a>
+                        <a href="assets/cv.pdf" target="_blank" class="inline-link">Download Full CV (PDF) →</a>
                     </p>
                 </section>
             </main>
@@ -374,4 +508,3 @@
     </div>
 </body>
 </html>
-
