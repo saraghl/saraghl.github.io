@@ -175,6 +175,11 @@
 
         .card h3 { font-size: 1.06rem; margin-bottom: 0.25rem; color: var(--heading); }
         .card p { color: var(--muted); font-size: 0.94rem; }
+        .card p.card-text {
+            color: var(--text);
+            font-size: 0.95rem;
+            margin-top: 0.25rem;
+        }
 
         .meta-tag {
             display: inline-block;
@@ -308,13 +313,13 @@
                 <section id="about">
                     <h2>About Me</h2>
                     <p class="about-text">
-                        I am a Physics Ph.D. student in the Department of Physics and the Weinberg Institute for Theoretical Physics at The University of Texas at Austin, advised by <a href="https://jaywadekar.github.io/" target="_blank" rel="noopener noreferrer">Dr. Digvijay Wadekar</a>. My research sits at the intersection of gravitational-wave astrophysics, astrometric black hole populations, and machine learning.
+                        I am a Ph.D. student in Physics at the University of Texas at Austin and a member of the Weinberg Institute for Theoretical Physics, advised by <a href="https://jaywadekar.github.io/" target="_blank" rel="noopener noreferrer">Dr. Digvijay Wadekar</a>. My research focuses on gravitational-wave astrophysics and hierarchical population inference of compact objects.
                     </p>
                     <p class="about-text">
-                        Previously, I earned my M.Sc. in Physics from the University of Massachusetts Dartmouth (advised by <a href="https://inspirehep.net/literature?sort=mostrecent&size=25&page=1&q=a%20S.Caudill.1" target="_blank" rel="noopener noreferrer">Dr. Sarah Caudill</a>), where I developed normalizing-flow methods to model spin-dependent selection effects in gravitational-wave searches, and my B.Sc. in Physics from Shahid Beheshti University.
+                        Previously, I earned my M.Sc. in Physics from the University of Massachusetts Dartmouth, advised by <a href="https://inspirehep.net/literature?sort=mostrecent&size=25&page=1&q=a+S.Caudill.1" target="_blank" rel="noopener noreferrer">Dr. Sarah Caudill</a>, where I developed normalizing-flow methods to model spin-dependent selection effects in gravitational-wave searches. Before moving to the US, I earned my B.Sc. in Physics from Shahid Beheshti University, where I worked with <a href="https://www.uv.es/uvweb/college/en/profile-1285950309813.html?p2=fakhry" target="_blank" rel="noopener noreferrer">Dr. Saeed Fakhry</a> on compact binary merger rates.
                     </p>
                     <p class="about-text">
-                        When I'm not working on black holes and gravitational waves, I enjoy going for a swim, wandering through art museums, curling up with a book and a cup of coffee, and baking breads and cakes from scratch.
+                        Outside of research, I enjoy swimming, exploring art museums, and getting lost in a good book with a cup of coffee.
                     </p>
                 </section>
 
@@ -322,44 +327,30 @@
                     <h2>Research Experience</h2>
 
                     <div class="card">
-                        <div class="meta-tag">Aug 2026 - Present · UT Austin</div>
-                        <h3>Forecasting Black Hole Populations with <em>Gaia</em> Astrometric Binaries</h3>
-                        <div class="card-sub">Advisor: <a href="https://jaywadekar.github.io/" target="_blank" rel="noopener noreferrer" class="inline-link">Dr. Digvijay Wadekar</a></div>
-                        <ul class="card-list">
-                            <li>Built a forecasting pipeline for black holes detectable by <em>Gaia</em> DR4/DR5 astrometry, placing COSMIC population-synthesis black holes around ~500,000 real <em>Gaia</em> DR3 stars and applying realistic detection limits and measurement errors.</li>
-                            <li>Developed a hierarchical Bayesian framework that corrects for <em>Gaia</em> selection effects, showing that DR5 (~45 black holes) can measure the metallicity dependence of the maximum black hole mass to $\pm 7\,M_\odot$ per dex.</li>
-                            <li>Showed that <em>Gaia</em> can distinguish stellar-wind prescriptions, while supernova remnant-mass and pair-instability models remain out of reach.</li>
-                        </ul>
+                        <div class="meta-tag">Aug 2026 - Present &middot; UT Austin</div>
+                        <h3>From stellar winds to pair instability: the metallicity-dependent maximum black-hole mass from <em>Gaia</em> DR4 and DR5</h3>
+                        <div class="card-sub">Advisor: <a href="https://jaywadekar.github.io/" target="_blank" rel="noopener noreferrer" class="inline-link">Dr. Digvijay Wadekar</a> &middot; <a href="https://arxiv.org/abs/2612.10168" target="_blank" rel="noopener noreferrer" class="inline-link">arXiv:2612.10168</a></div>
+                        <p class="card-text">
+                            The mass of the heaviest black hole a star can leave behind is expected to depend on metallicity. Metal-rich stars have stronger radiatively driven winds, so they shed more mass before collapse and leave lighter remnants; and above a threshold mass the stellar core becomes hot enough for pair production, which disrupts the star entirely and leaves no remnant. Testing these predictions with gravitational waves is difficult, because the detected population contains only black holes in binaries tight enough to merge. <em>Gaia</em> provides an independent sample, identifying black holes in wide orbits from the astrometric motion of their companion stars. I measured the metallicity dependence of the maximum mass using the high-confidence astrometric black holes in <em>Gaia</em> DR4, with companion metallicities from XP spectra, in a hierarchical Bayesian framework that corrects for <em>Gaia</em>'s selection function, and forecast the constraints expected from DR5.
+                        </p>
                     </div>
 
                     <div class="card">
-                        <div class="meta-tag">Dec 2024 - Jun 2026 · UMass Dartmouth</div>
+                        <div class="meta-tag">Dec 2024 - Jun 2026 &middot; UMass Dartmouth</div>
                         <h3>Machine Learning for Gravitational-Wave Selection Effects</h3>
-                        <div class="card-sub">Advisor: <a href="https://inspirehep.net/literature?sort=mostrecent&size=25&page=1&q=a%20S.Caudill.1" target="_blank" rel="noopener noreferrer" class="inline-link">Dr. Sarah Caudill</a></div>
-                        <ul class="card-list">
-                            <li>Developed a normalizing flow predicting the full signal-to-noise ratio distribution of binary black holes given their parameters, trained on ~700,000 simulated signals from the GstLAL search pipeline ($R^2 = 0.98$ on validation tests).</li>
-                            <li>Outperformed semi-analytic selection functions by learning from full inspiral-merger-ringdown waveforms, capturing how black hole spins change signal strength.</li>
-                            <li>Provided a fast alternative to computationally expensive injection campaigns, training in ~3 hours and evaluating new systems almost instantly.</li>
-                        </ul>
+                        <div class="card-sub">Advisor: <a href="https://inspirehep.net/literature?sort=mostrecent&size=25&page=1&q=a+S.Caudill.1" target="_blank" rel="noopener noreferrer" class="inline-link">Dr. Sarah Caudill</a></div>
+                        <p class="card-text">
+                            Inferring the population properties of merging black holes requires knowing the probability that each system would have been detected, since faint, distant, or unfavorably oriented binaries are absent from the catalog. This selection function is normally estimated by injecting large numbers of simulated signals into detector data and running the full search pipeline on each, which is computationally expensive and must be repeated whenever the analysis changes. I trained a normalizing flow to predict the full signal-to-noise ratio distribution of a binary directly from its masses and spins. Because the model learns from complete inspiral-merger-ringdown waveforms, it reproduces the dependence of signal strength on black hole spin that semi-analytic selection functions omit. Training takes a few hours, after which new systems are evaluated almost instantly.
+                        </p>
                     </div>
 
                     <div class="card">
-                        <div class="meta-tag">Sep 2023 - Aug 2024 · Shahid Beheshti University</div>
+                        <div class="meta-tag">Sep 2023 - Aug 2024 &middot; Shahid Beheshti University</div>
                         <h3>Modified Gravity and Compact Binary Merger Rates</h3>
-                        <div class="card-sub">Advisor: <a href="https://scholar.google.com/citations?hl=en&user=bSwfd5oAAAAJ&view_op=list_works&sortby=pubdate" target="_blank" rel="noopener noreferrer" class="inline-link">Dr. Marzieh Farhang</a></div>
-                        <ul class="card-list">
-                            <li>Modeled compact binary formation through dynamical encounters in dark matter spikes around supermassive black holes to test modified gravity against general relativity.</li>
-                            <li>Calculated merger rate predictions for Hu-Sawicki $f(R)$ and nDGP gravity models, finding significantly higher rates for primordial black hole and black hole-neutron star binaries at lower masses, and constrained dark matter spike parameters using LIGO-Virgo-KAGRA observations.</li>
-                        </ul>
-                    </div>
-
-                    <div class="card">
-                        <div class="meta-tag">Sep 2023 - Aug 2024 · Shahid Beheshti University</div>
-                        <h3>21-cm Cosmology with Epoch of Reionization Simulations</h3>
-                        <div class="card-sub">Advisor: <a href="https://scholar.google.com/citations?hl=en&user=tU5F8SsAAAAJ&view_op=list_works&sortby=pubdate" target="_blank" rel="noopener noreferrer" class="inline-link">Dr. Javad Taghizadeh Firouzjaee</a></div>
-                        <ul class="card-list">
-                            <li>Characterized sensitivity and thermal noise properties of HERA, LOFAR, GMRT, and MWA across 45 simulated reionization scenarios and compared simulated 21-cm power spectra against observational upper limits.</li>
-                        </ul>
+                        <div class="card-sub">Advisors: <a href="https://www.uv.es/uvweb/college/en/profile-1285950309813.html?p2=fakhry" target="_blank" rel="noopener noreferrer" class="inline-link">Dr. Saeed Fakhry</a> &amp; <a href="https://scholar.google.com/citations?hl=en&user=bSwfd5oAAAAJ&view_op=list_works&sortby=pubdate" target="_blank" rel="noopener noreferrer" class="inline-link">Dr. Marzieh Farhang</a></div>
+                        <p class="card-text">
+                            Gravitational-wave observations probe gravity in the strong-field regime, and compact binary merger rates offer one possible test of deviations from general relativity. Dark matter is expected to form a dense spike around a supermassive black hole, and in such an environment two compact objects passing at close separation can radiate enough energy into gravitational waves to become gravitationally bound. The resulting capture rate depends on the underlying theory of gravity. I computed merger rates for Hu-Sawicki $f(R)$ and nDGP gravity and compared them with general relativity, finding the largest deviations for primordial black hole and black hole-neutron star binaries at lower masses. Comparing these predictions with LIGO-Virgo-KAGRA observations constrains both the gravity models and the density profiles of the dark matter spikes themselves.
+                        </p>
                     </div>
                 </section>
 
@@ -379,9 +370,12 @@
 
                     <div class="pub-subheading">Preprints</div>
                     <div class="pub-item">
-                        <div class="pub-title">Probing the Metallicity Dependence of the Maximum Black Hole Mass with <em>Gaia</em> Astrometric Binaries</div>
+                        <div class="pub-title">From stellar winds to pair instability: the metallicity-dependent maximum black-hole mass from <em>Gaia</em> DR4 and DR5</div>
                         <div class="pub-authors"><strong>Sara Gholamhoseinian</strong>, Digvijay Wadekar</div>
-                        <div class="pub-venue"><em>arXiv preprint</em> (2026), Forthcoming</div>
+                        <div class="pub-venue"><em>arXiv preprint</em> arXiv:2612.10168 [astro-ph.SR] (2026)</div>
+                        <div class="pub-links">
+                            <a href="https://arxiv.org/abs/2612.10168" target="_blank" rel="noopener noreferrer">[arXiv:2612.10168]</a>
+                        </div>
                     </div>
 
                     <div class="pub-item">
@@ -393,13 +387,14 @@
                         </div>
                     </div>
 
-                    <div class="pub-subheading">In Preparation &amp; Thesis</div>
+                    <div class="pub-subheading">In Preparation</div>
                     <div class="pub-item">
                         <div class="pub-title">Modeling Spin-Dependent Detectability in Gravitational-Wave Astronomy with a Calibrated Normalizing Flow</div>
                         <div class="pub-authors"><strong>Sara Gholamhoseinian</strong>, Amit Reza, Sarah Caudill</div>
                         <div class="pub-venue"><em>Manuscript in preparation</em></div>
                     </div>
 
+                    <div class="pub-subheading">Thesis</div>
                     <div class="pub-item">
                         <div class="pub-title">Machine Learning Methods for Modeling Selection Effects in Rare Binary Systems</div>
                         <div class="pub-authors"><strong>Sara Gholamhoseinian</strong></div>
@@ -421,9 +416,6 @@
                         </li>
                         <li>
                             <strong>Selection Effects in Gravitational-Wave Population Studies Using Machine-Learning</strong> (with Sarah Caudill): Poster presented at <a href="https://sites.gatech.edu/gwpaw2025/" target="_blank" rel="noopener noreferrer" class="inline-link">Gravitational Wave Physics and Astronomy Workshop (GWPAW)</a>, Atlanta, GA (Dec 2025).
-                        </li>
-                        <li>
-                            <strong>Can Gravitational-Wave Observations Distinguish Modified Gravity from General Relativity?</strong>: Invited talk at <a href="https://pdatlab.com/" target="_blank" rel="noopener noreferrer" class="inline-link">Physics Data and Astronomical Technology Lab</a> weekly webinar, K. N. Toosi University of Technology, Tehran, Iran (Aug 2024).
                         </li>
                     </ul>
                 </section>
@@ -485,7 +477,7 @@
                         <li><strong>Academic Excellence Award</strong> (Spring 2023), Physics Department, Shahid Beheshti University</li>
                     </ul>
                     <p style="color: var(--muted); font-size: 0.95rem;">
-                        <a href="assets/cv.pdf" target="_blank" class="inline-link">Download Full CV (PDF) →</a>
+                        <a href="assets/CV_Sara.pdf" target="_blank" class="indeed inline-link">Download Full CV (PDF) →</a>
                     </p>
                 </section>
             </main>
